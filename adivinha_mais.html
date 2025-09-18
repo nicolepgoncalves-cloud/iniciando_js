@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adivinha Mais</title>
+</head>
+
+<body>
+    <!-- input significa entrada, quando eu crio o input ele cria um campo de texto o
+     usuario digitar -->
+    <input>
+    <button>Compare com o meu segredo</button>
+
+    <script>
+        function sorteia() {
+
+            return Math.round(Math.random() * 10);
+        }
+
+        function sorteiaNumeros(quantidade) {
+
+            let segredos = [];
+
+            let numero = 1;
+
+            while (numero <= quantidade) {
+                let numeroAleatorio = sorteia();
+                let achou = false;
+
+                for (let posicao = 0; posicao < segredos.length; posicao++) {
+
+                    if (segredos[posicao] == numeroAleatorio) {
+                        achou = true;
+                        break;
+                    }
+                }
+                if (achou == false) {
+                    segredos.push(numeroAleatorio);
+                    numero++;
+
+                }
+
+            }
+
+            return segredos;
+        }
+
+        let segredos = sorteiaNumeros(4)
+
+        //  cosole.log mostra oq está sendo gerado
+        console.log(segredos)
+        //  Array
+
+        // let segredo = Math.round(Math.random() * 100);
+
+        // document.querySelector serve para puxar algo que está fora do script
+        let input = document.querySelector("input");
+        input.focus();
+
+
+        // function serve como um atalho ele não é um laço de repetição mas entra dentro do laço
+        // de repetição
+
+
+
+        function verifica() {
+            let achou = false;
+            for (let posicao = 0; posicao < segredos.length; posicao++) {
+
+                if (input.value == segredos[posicao]) {
+                    alert("Você ACERTOU!");
+                    achou = true;
+                    break;
+                    // break serve para brecar parar
+                }
+            }
+
+            if (achou == false) {
+                alert("Você ERROU!");
+            }
+
+            input.value = "";
+            input.focus();
+
+        }
+
+        // let é uma variavel
+
+        let button = document.querySelector("button");
+
+        // o sinal = atribui, o sinal () chama
+
+        button.onclick = verifica;
+
+
+    </script>
+</body>
+
+</html>
